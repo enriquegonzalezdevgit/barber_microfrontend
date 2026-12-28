@@ -1,13 +1,13 @@
 <script setup>
-    import { inject } from 'vue'
-    import { reset } from '@formkit/core'
+    import { inject } from 'vue'
+    import { reset } from '@formkit/core'
     import AuthAPI from '../../api/AuthAPI'
 
     const toast = inject('toast')
 
     const handleSubmit = async ({email}) => {
         try {
-            const { data } = await AuthAPI.forgotPassword({email})
+            const { data } = await AuthAPI.forgotPassword({email})
             toast.open({
                 message: data.msg,
                 type: 'success'
@@ -15,7 +15,7 @@
            reset('forgotPassword')
         } catch (error) {
            toast.open({
-                message: error.response.data.msg,
+                message: error.response?.data?.msg ?? 'No hay conexión con el servidor',
                 type: 'error'
            })
         }

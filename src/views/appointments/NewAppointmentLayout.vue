@@ -1,7 +1,7 @@
 <script setup>
-    import { onMounted } from 'vue'
-    import { useRoute } from 'vue-router'
-    import { useAppointmentsStore } from '../../stores/appointments'
+    import { onMounted } from 'vue'
+    import { useRoute } from 'vue-router'
+    import { useAppointmentsStore } from '../../stores/appointments'
 
     const route = useRoute()
     const appointments = useAppointmentsStore()

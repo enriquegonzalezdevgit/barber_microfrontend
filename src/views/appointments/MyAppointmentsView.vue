@@ -1,6 +1,6 @@
 <script setup>
     import Appointment from '../../components/Appointment.vue'
-    import { useUserStore } from '../../stores/user'
+    import { useUserStore } from '../../stores/user'
     const user = useUserStore()
 </script>
 

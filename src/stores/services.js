@@ -1,5 +1,5 @@
-import { ref, onMounted } from 'vue'
-import { defineStore } from 'pinia'
+import { ref, onMounted } from 'vue'
+import { defineStore } from 'pinia'
 import ServicesAPI from '../api/ServicesAPI'
 
 export const useServicesStore = defineStore('services', () => {

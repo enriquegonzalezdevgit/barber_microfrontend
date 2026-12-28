@@ -1,29 +1,40 @@
-# frontend
+# AppSalon: reserva de citas
 
-This template should help get you started developing with Vue 3 in Vite.
+Cliente web para reservar citas en una barbería o salón. Consume la API [barber_-backend_microservices](https://github.com/enriquegonzalezdevgit/barber_-backend_microservices).
 
-## Recommended IDE Setup
+## Funcionalidades
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+- Registro con confirmación por correo, inicio de sesión y recuperación de contraseña
+- Reserva, edición y cancelación de citas, con las horas ocupadas bloqueadas
+- Rutas protegidas para clientes y administración
+- Panel de administración con las próximas citas
 
-## Customize configuration
+## Tecnologías
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+Vue 3 (Composition API), Pinia, Vue Router, Axios, FormKit, Tailwind CSS y Vite.
 
-## Project Setup
+## Puesta en marcha
 
-```sh
+Requiere Node.js 18 o superior.
+
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+cp .env.example .env   # completa los valores
 npm run dev
 ```
 
-### Compile and Minify for Production
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo en http://localhost:5173 |
+| `npm run build` | Compilación de producción en `dist/` |
+| `npm run preview` | Sirve la compilación de producción |
 
-```sh
-npm run build
-```
+## Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `VITE_API_URL` | URL base de la API, por ejemplo `http://localhost:4000/api` |
+
+## Notas
+
+El origen del cliente (`http://localhost:5173`) debe estar permitido en la configuración CORS de la API.

@@ -1,5 +1,5 @@
 <script setup>
-    import { displayDate } from '../helpers/date'
+    import { displayDate } from '../helpers/date'
     import { formatCurrency } from '../helpers';
     import { useAppointmentsStore } from '../stores/appointments'
     const appointments = useAppointmentsStore()
@@ -31,7 +31,7 @@
 
         <div class="flex gap-2 items-center">
             <RouterLink
-                :to="{name: 'edit-appointment', params: { id : appointment._id} }"
+                :to="{name: 'edit-appointment', params: { id : appointment._id} }"
                 class="bg-slate-600 rounded-lg p-3 text-white text-sm uppercase font-black flex-1 md:flex-none"
             >
                 Editar Cita

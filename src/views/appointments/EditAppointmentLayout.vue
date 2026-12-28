@@ -1,6 +1,6 @@
 <script setup>
-    import { onMounted } from 'vue'
-    import { useRoute, useRouter } from 'vue-router'
+    import { onMounted } from 'vue'
+    import { useRoute, useRouter } from 'vue-router'
     import AppointmentAPI from '../../api/AppointmentAPI';
     import { useAppointmentsStore  } from '../../stores/appointments';
 
@@ -9,11 +9,11 @@
     const route = useRoute()
     const router = useRouter()
 
-    const { id } = route.params
+    const { id } = route.params
 
     onMounted(async () => {
         try {
-            const { data } = await AppointmentAPI.getById(id)
+            const { data } = await AppointmentAPI.getById(id)
             appointments.setSelectedAppointment(data)
         } catch (error) {
             router.push({name: 'my-appointments'})

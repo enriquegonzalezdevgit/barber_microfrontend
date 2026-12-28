@@ -1,6 +1,6 @@
 import { ref, computed, onMounted, inject, watch } from 'vue'
-import { defineStore } from 'pinia'
-import { useRouter } from 'vue-router'
+import { defineStore } from 'pinia'
+import { useRouter } from 'vue-router'
 import AppointmentAPI from '../api/AppointmentAPI'
 import { convertToISO, convertToDDMMYYYY } from '../helpers/date'
 import { useUserStore } from '../stores/user'
@@ -31,11 +31,11 @@ export const useAppointmentsStore = defineStore('appointments', () => {
         time.value = ''
         if(date.value === '') return
         // Obtenemos las citas
-        const { data } = await AppointmentAPI.getByDate(date.value)
+        const { data } = await AppointmentAPI.getByDate(date.value)
 
         if(appointmentId.value) {
             appointmentsByDate.value = data.filter( appointment => appointment._id !==  appointmentId.value)
-            time.value = data.filter( appointment => appointment._id ===  appointmentId.value)[0].time
+            time.value = data.find( appointment => appointment._id === appointmentId.value)?.time ?? ''
         } else {
             appointmentsByDate.value = data
         }
@@ -68,26 +68,21 @@ export const useAppointmentsStore = defineStore('appointments', () => {
             totalAmount: totalAmount.value
         }
 
-        if(appointmentId.value ) {
-            try {
-                const { data } = await AppointmentAPI.update(appointmentId.value, appointment)
-                toast.open({
-                    message: data.msg,
-                    type:'success'
-                })
-            } catch (error) {
-                console.log(error)
-            }
-        } else {
-            try {
-                const { data } = await AppointmentAPI.create(appointment)
-                toast.open({
-                    message: data.msg,
-                    type:'success'
-                })
-            } catch (error) {
-                console.log(error)
-            }
+        try {
+            const { data } = appointmentId.value
+                ? await AppointmentAPI.update(appointmentId.value, appointment)
+                : await AppointmentAPI.create(appointment)
+            toast.open({
+                message: data.msg,
+                type:'success'
+            })
+        } catch (error) {
+            // Se conservan los datos para que el usuario pueda reintentar
+            toast.open({
+                message: error.response?.data?.msg ?? 'No se pudo guardar la cita',
+                type:'error'
+            })
+            return
         }
 
         clearAppointmentData()
@@ -106,7 +101,7 @@ export const useAppointmentsStore = defineStore('appointments', () => {
     async function cancelAppointment(id) {
         if(confirm('¿Deseas cancelar esta cita?')) {
             try {
-                const { data } = await AppointmentAPI.delete(id)
+                const { data } = await AppointmentAPI.delete(id)
                 toast.open({
                     message: data.msg,
                     type: 'success'
@@ -115,7 +110,7 @@ export const useAppointmentsStore = defineStore('appointments', () => {
                 user.userAppointments = user.userAppointments.filter( appointment => appointment._id !== id)
             } catch (error) {
                 toast.open({
-                    message: error.response.data.msg,
+                    message: error.response?.data?.msg ?? 'No hay conexión con el servidor',
                     type: 'error'
                 })
             }

@@ -1,5 +1,6 @@
 <script setup>
-    import { ref } from 'vue'
+    import { ref } from 'vue'
+    import { addMonths } from 'date-fns'
     import VueTailwindDatepicker from 'vue-tailwind-datepicker'
     import SelectedService from '../../components/SelectedService.vue'
     import { formatCurrency } from '../../helpers';
@@ -14,7 +15,7 @@
 
     const disableDate = (date) => {
         const today = new Date()
-        return date < today  || date.getMonth() > today.getMonth() + 1 || [0,6].includes( date.getDay() )
+        return date < today  || date > addMonths(today, 1) || [0,6].includes( date.getDay() )
     }
 
 </script>

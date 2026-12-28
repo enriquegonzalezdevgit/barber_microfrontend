@@ -108,7 +108,7 @@ router.beforeEach( async (to, from, next) => {
     const requiresAuth = to.matched.some(url => url.meta.requiresAuth)
     if(requiresAuth) {
       try {
-        const { data } =  await AuthAPI.auth()
+        const { data } =  await AuthAPI.auth()
         if(data.admin) {
           next({name: 'admin'})
         } else {

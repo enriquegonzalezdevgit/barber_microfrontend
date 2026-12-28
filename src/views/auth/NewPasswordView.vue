@@ -1,12 +1,12 @@
 <script setup>
     import { onMounted, inject, ref } from 'vue'
-    import { useRoute, useRouter } from 'vue-router'
+    import { useRoute, useRouter } from 'vue-router'
     import AuthAPI from '../../api/AuthAPI';
     
     const toast = inject('toast')
     const router = useRouter()
     const route = useRoute()
-    const { token } = route.params
+    const { token } = route.params
 
     const validToken = ref(false)
     
@@ -16,7 +16,7 @@
             validToken.value = true
         } catch (error) {
             toast.open({
-                message: error.response.data.msg,
+                message: error.response?.data?.msg ?? 'No hay conexión con el servidor',
                 type: 'error'
             })
         }
@@ -34,7 +34,7 @@
             }, 3000);
         } catch (error) {
             toast.open({
-                message: error.response.data.msg,
+                message: error.response?.data?.msg ?? 'No hay conexión con el servidor',
                 type: 'error'
             })
         }
